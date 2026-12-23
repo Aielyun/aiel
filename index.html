@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>杨琪琪 · 作品集 | 城乡规划专业</title>
+<title>杨琪琪 · 看不见的邻居 | 城乡规划专业</title>
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -46,19 +46,26 @@ nav {
   background: radial-gradient(ellipse at 20% 40%, rgba(155,89,74,0.12) 0%, transparent 55%),
               radial-gradient(ellipse at 80% 70%, rgba(54,69,79,0.4) 0%, transparent 55%);
 }
-.hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 320px; gap: 60px; align-items: center; max-width: 1100px; }
-.hero-label { font-size: 11px; letter-spacing: 5px; color: var(--muted-brick); margin-bottom: 24px; text-transform: uppercase; }
-.hero h1 { font-family: Georgia, "PingFang SC", serif; font-size: clamp(44px, 6vw, 80px); font-weight: 400; color: var(--off-white); letter-spacing: 6px; line-height: 1.1; }
-.hero h1 span { display: block; font-size: clamp(16px, 2vw, 22px); letter-spacing: 6px; color: var(--mid-gray); font-family: -apple-system, "PingFang SC", sans-serif; margin-top: 16px; }
-.hero-info { margin-top: 40px; display: flex; gap: 28px; flex-wrap: wrap; }
-.hero-info span { font-size: 13px; color: var(--mid-gray); letter-spacing: 1px; }
-.hero-info strong { display: block; color: var(--off-white); font-weight: 500; margin-bottom: 4px; }
-.hero-photo { width: 280px; height: 350px; object-fit: cover; border: 2px solid var(--muted-brick); filter: grayscale(30%) contrast(105%); }
-.hero-photo-wrap { position: relative; }
+.hero-content { position: relative; z-index: 2; max-width: 780px; }
+.hero-flex { display: flex; align-items: center; gap: 60px; max-width: 900px; margin: 0 auto; }
+.hero-photo-wrap { position: relative; flex-shrink: 0; }
+.hero-photo { width: 220px; height: 280px; object-fit: cover; border: 2px solid var(--muted-brick); filter: grayscale(20%) contrast(105%); }
 .hero-photo-wrap::after {
-  content: ''; position: absolute; top: 16px; left: 16px; right: -16px; bottom: -16px;
+  content: ''; position: absolute; top: 14px; left: 14px; right: -14px; bottom: -14px;
   border: 1px solid var(--muted-brick); z-index: -1;
 }
+.hero-label { font-size: 11px; letter-spacing: 5px; color: var(--muted-brick); margin-bottom: 24px; text-transform: uppercase; }
+.hero h1 { font-family: Georgia, "PingFang SC", serif; font-size: clamp(48px, 7vw, 92px); font-weight: 400; color: var(--off-white); letter-spacing: 8px; line-height: 1.1; margin-bottom: 20px; }
+.hero-subtitle { font-size: clamp(16px, 2vw, 20px); letter-spacing: 2px; color: var(--mid-gray); font-family: -apple-system, "PingFang SC", sans-serif; margin-bottom: 32px; }
+.hero-lead { font-size: 15px; color: var(--off-white); opacity: 0.85; line-height: 2; max-width: 560px; margin-bottom: 40px; padding-left: 20px; border-left: 2px solid var(--muted-brick); }
+.hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+.hero-btn { display: inline-flex; align-items: center; padding: 14px 28px; font-size: 13px; letter-spacing: 2px; text-decoration: none; border: 1px solid; transition: all 0.25s; }
+.hero-btn-primary { background: var(--muted-brick); border-color: var(--muted-brick); color: var(--off-white); }
+.hero-btn-primary:hover { background: transparent; color: var(--muted-brick); }
+.hero-btn-outline { border-color: var(--off-white); color: var(--off-white); opacity: 0.7; }
+.hero-btn-outline:hover { opacity: 1; }
+.hero-person { margin-top: 48px; font-size: 13px; color: var(--mid-gray); letter-spacing: 1px; }
+.hero-person strong { color: var(--off-white); font-weight: 500; }
 
 /* ====== Section Common ====== */
 section { padding: 100px 40px; }
@@ -68,16 +75,124 @@ section { padding: 100px 40px; }
 
 /* ====== About ====== */
 .about { background: var(--off-white); }
-.about-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.about-grid { max-width: 800px; margin: 0 auto; }
 .about-text p { font-size: 15px; color: #333; margin-bottom: 18px; line-height: 1.9; }
-.about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.stat-item { background: var(--warm-sand); padding: 28px 22px; border-left: 3px solid var(--muted-brick); }
-.stat-num { font-family: Georgia, serif; font-size: 38px; font-weight: 400; color: var(--deep-black); margin-bottom: 6px; }
-.stat-label { font-size: 12px; color: var(--mid-gray); letter-spacing: 1px; }
+.about-text .lead { font-size: 17px; color: var(--deep-black); border-left: 3px solid var(--muted-brick); padding-left: 20px; }
 
-/* ====== Projects ====== */
-.projects { background: var(--warm-sand); }
-.projects-wrapper { max-width: 1400px; margin: 0 auto; }
+/* ====== Core Project (看不见的邻居) ====== */
+.core-project { background: var(--deep-black); color: var(--off-white); padding: 120px 40px; }
+.core-project-inner { max-width: 1000px; margin: 0 auto; }
+.core-project .section-label { color: var(--muted-brick); }
+.core-project h2 { font-family: Georgia, "PingFang SC", serif; font-size: clamp(36px, 5vw, 56px); font-weight: 400; color: var(--off-white); margin-bottom: 16px; letter-spacing: 4px; }
+.core-subtitle { font-size: 16px; color: var(--mid-gray); margin-bottom: 48px; font-style: italic; }
+
+.core-observation { background: rgba(255,255,255,0.04); padding: 36px 32px; margin-bottom: 40px; border-left: 3px solid var(--muted-brick); }
+.core-observation p { font-size: 15px; line-height: 2; color: var(--off-white); opacity: 0.9; margin-bottom: 16px; }
+.core-observation p:last-child { margin-bottom: 0; }
+.core-observation .tag { display: inline-block; font-size: 10px; letter-spacing: 3px; color: var(--muted-brick); margin-bottom: 12px; text-transform: uppercase; }
+
+.core-evidence { margin-bottom: 40px; }
+.core-evidence h3 { font-family: Georgia, "PingFang SC", serif; font-size: 20px; font-weight: 400; color: var(--off-white); margin-bottom: 20px; }
+.evidence-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.evidence-item { background: rgba(255,255,255,0.04); padding: 24px; }
+.evidence-item h4 { font-size: 14px; color: var(--muted-brick); margin-bottom: 10px; letter-spacing: 1px; }
+.evidence-item p { font-size: 13px; color: var(--off-white); opacity: 0.8; line-height: 1.8; }
+
+.core-timeline { margin-bottom: 40px; }
+.core-timeline h3 { font-family: Georgia, "PingFang SC", serif; font-size: 20px; font-weight: 400; color: var(--off-white); margin-bottom: 20px; }
+.timeline-item { display: flex; gap: 20px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.timeline-time { font-family: Georgia, serif; font-size: 13px; color: var(--muted-brick); min-width: 100px; padding-top: 2px; }
+.timeline-text { font-size: 13px; color: var(--off-white); opacity: 0.85; line-height: 1.8; }
+
+.core-design { margin-bottom: 40px; }
+.core-design h3 { font-family: Georgia, "PingFang SC", serif; font-size: 20px; font-weight: 400; color: var(--off-white); margin-bottom: 20px; }
+.core-design p { font-size: 14px; color: var(--off-white); opacity: 0.85; line-height: 2; margin-bottom: 14px; }
+.core-design .assumption { color: var(--muted-brick); font-size: 13px; font-style: italic; }
+
+.core-role { background: rgba(155,89,74,0.1); padding: 28px 24px; border-left: 3px solid var(--muted-brick); }
+.core-role h4 { font-size: 13px; color: var(--muted-brick); margin-bottom: 10px; letter-spacing: 2px; }
+.core-role p { font-size: 13px; color: var(--off-white); opacity: 0.8; line-height: 1.8; }
+
+/* 图片画廊 */
+.project-gallery { display: grid; gap: 6px; margin-bottom: 22px; }
+.project-gallery.cols-2 { grid-template-columns: 1fr 1fr; }
+.project-gallery.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.project-gallery.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.project-gallery.single { grid-template-columns: 1fr; }
+.project-gallery img { width: 100%; height: 180px; object-fit: cover; cursor: zoom-in; transition: transform 0.4s; border: 1px solid var(--light-gray); background: var(--warm-sand); }
+.project-gallery img:hover { transform: scale(1.02); }
+.project-gallery img.tall { height: 260px; object-fit: cover; }
+.project-gallery img.medium { height: 200px; }
+.project-gallery img.short { height: 140px; }
+
+/* 竖屏视频 */
+.project-video {
+  width: 100%;
+  margin-bottom: 28px;
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 32px;
+  align-items: center;
+  background: var(--warm-sand);
+  border: 1px solid var(--light-gray);
+}
+.project-video-copy { min-width: 0; }
+.project-video-kicker {
+  margin-bottom: 12px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--muted-brick);
+  text-transform: uppercase;
+}
+.project-video-copy h4 {
+  margin-bottom: 12px;
+  font-family: Georgia, "PingFang SC", serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--deep-black);
+}
+.project-video-copy p {
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #555;
+}
+.project-video-meta {
+  color: var(--mid-gray) !important;
+  font-size: 12px !important;
+  letter-spacing: 1px;
+}
+.project-video video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  display: block;
+  object-fit: contain;
+  background: #000;
+  border-radius: 10px;
+  box-shadow: 0 18px 42px rgba(26, 26, 26, 0.18);
+}
+
+/* 操作按钮 */
+.project-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 20px; font-size: 12px; letter-spacing: 1px;
+  text-decoration: none; border: 1px solid; cursor: pointer;
+  transition: all 0.25s; background: transparent;
+}
+.btn-dark { border-color: var(--deep-black); color: var(--deep-black); }
+.btn-dark:hover { background: var(--deep-black); color: var(--off-white); }
+.btn-brick { border-color: var(--muted-brick); color: var(--muted-brick); }
+.btn-brick:hover { background: var(--muted-brick); color: var(--off-white); }
+.btn-light { border-color: var(--off-white); color: var(--off-white); }
+.btn-light:hover { background: var(--off-white); color: var(--deep-black); }
+.btn::before { content: '▸'; font-size: 10px; }
+
+/* ====== Secondary Projects ====== */
+.secondary-projects { background: var(--warm-sand); }
+.secondary-wrapper { max-width: 1100px; margin: 0 auto; }
 
 .project-card {
   background: var(--off-white);
@@ -97,48 +212,65 @@ section { padding: 100px 40px; }
 .project-main { padding: 40px 44px; }
 .project-tag { display: inline-block; font-size: 10px; letter-spacing: 3px; color: var(--muted-brick); margin-bottom: 16px; text-transform: uppercase; }
 .project-main h4 { font-size: 20px; font-weight: 500; color: var(--deep-black); margin-bottom: 12px; }
-.project-main p { font-size: 14px; color: #555; line-height: 1.85; margin-bottom: 18px; }
-.project-points { list-style: none; margin-bottom: 22px; }
-.project-points li { font-size: 13px; color: #444; padding: 5px 0 5px 18px; position: relative; }
-.project-points li::before { content: ''; position: absolute; left: 0; top: 12px; width: 8px; height: 1px; background: var(--muted-brick); }
 
-/* 图片画廊 */
-.project-gallery { display: grid; gap: 6px; margin-bottom: 22px; }
-.project-gallery.cols-2 { grid-template-columns: 1fr 1fr; }
-.project-gallery.cols-3 { grid-template-columns: repeat(3, 1fr); }
-.project-gallery.cols-4 { grid-template-columns: repeat(4, 1fr); }
-.project-gallery.single { grid-template-columns: 1fr; }
-.project-gallery img { width: 100%; height: 180px; object-fit: cover; cursor: zoom-in; transition: transform 0.4s; border: 1px solid var(--light-gray); background: var(--warm-sand); }
-.project-gallery img:hover { transform: scale(1.02); }
-.project-gallery img.tall { height: 260px; object-fit: cover; }
-.project-gallery img.medium { height: 200px; }
-.project-gallery img.short { height: 140px; }
+/* 观察/问题/思考 三句结构 */
+.oqth { margin-bottom: 22px; }
+.oqth-item { padding: 12px 0; border-bottom: 1px solid var(--light-gray); }
+.oqth-item:last-child { border-bottom: none; }
+.oqth-label { font-size: 10px; letter-spacing: 3px; color: var(--muted-brick); text-transform: uppercase; margin-bottom: 6px; font-weight: 600; }
+.oqth-text { font-size: 14px; color: #444; line-height: 1.8; }
 
-/* 视频 */
-.project-video { width: 100%; margin-bottom: 22px; background: var(--deep-black); }
-.project-video video { width: 100%; display: block; max-height: 420px; background: #000; }
+/* 项目正文段落 */
+.project-body p { font-size: 14px; color: #555; line-height: 1.9; margin-bottom: 14px; }
 
-/* 操作按钮 */
-.project-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
-.btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 10px 20px; font-size: 12px; letter-spacing: 1px;
-  text-decoration: none; border: 1px solid; cursor: pointer;
-  transition: all 0.25s; background: transparent;
+/* 作品标签 */
+.works-label {
+  font-size: 11px; letter-spacing: 3px; color: var(--muted-brick);
+  text-transform: uppercase; margin-bottom: 14px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--light-gray);
 }
-.btn-dark { border-color: var(--deep-black); color: var(--deep-black); }
-.btn-dark:hover { background: var(--deep-black); color: var(--off-white); }
-.btn-brick { border-color: var(--muted-brick); color: var(--muted-brick); }
-.btn-brick:hover { background: var(--muted-brick); color: var(--off-white); }
-.btn::before { content: '▸'; font-size: 10px; }
 
-.project-data { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--light-gray); display: flex; gap: 28px; flex-wrap: wrap; }
-.project-data div span { display: block; font-family: Georgia, serif; font-size: 22px; color: var(--deep-black); }
-.project-data div small { font-size: 10px; letter-spacing: 1px; color: var(--mid-gray); }
+/* 作品文件列表 */
+.file-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 22px; }
+.file-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border: 1px solid var(--light-gray);
+  text-decoration: none; color: var(--deep-black);
+  font-size: 13px; transition: all 0.2s;
+}
+.file-item:hover { border-color: var(--muted-brick); background: var(--warm-sand); }
+.file-icon { font-size: 16px; flex-shrink: 0; }
+.file-info { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.file-name { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.file-meta { font-size: 11px; color: var(--mid-gray); }
+
+/* ====== Essay (千字观察) ====== */
+.essay { background: var(--off-white); padding: 120px 40px; }
+.essay-inner { max-width: 680px; margin: 0 auto; }
+.essay-label { font-size: 11px; letter-spacing: 5px; color: var(--muted-brick); text-transform: uppercase; margin-bottom: 14px; }
+.essay-title { font-family: Georgia, "PingFang SC", serif; font-size: clamp(28px, 3.5vw, 40px); font-weight: 400; color: var(--deep-black); margin-bottom: 8px; line-height: 1.3; }
+.essay-subtitle { font-size: 15px; color: var(--mid-gray); margin-bottom: 32px; }
+.essay-meta { font-size: 12px; color: var(--mid-gray); margin-bottom: 40px; padding-bottom: 20px; border-bottom: 1px solid var(--light-gray); }
+.essay-meta span { margin-right: 16px; }
+.essay-lead { font-size: 16px; color: var(--deep-black); line-height: 2; margin-bottom: 28px; padding-left: 20px; border-left: 3px solid var(--muted-brick); font-style: italic; }
+.essay-body p { font-size: 15px; color: #333; line-height: 2.1; margin-bottom: 20px; text-align: justify; }
+.essay-body .section-break { margin: 32px 0; text-align: center; color: var(--muted-brick); font-size: 14px; letter-spacing: 8px; }
+.essay-status { background: var(--warm-sand); padding: 20px 24px; margin-top: 40px; font-size: 13px; color: var(--mid-gray); line-height: 1.8; border-left: 3px solid var(--muted-brick); }
+.essay-status strong { color: var(--deep-black); }
+
+/* ====== Other Exercises (页尾其他练习) ====== */
+.other-exercises { background: var(--off-white); }
+.other-list { max-width: 1100px; margin: 0 auto; }
+.other-item { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--light-gray); align-items: center; }
+.other-item:last-child { border-bottom: none; }
+.other-name { font-family: Georgia, "PingFang SC", serif; font-size: 18px; font-weight: 400; color: var(--deep-black); }
+.other-desc { font-size: 13px; color: var(--mid-gray); line-height: 1.7; }
+.other-link { font-size: 12px; letter-spacing: 1px; color: var(--muted-brick); text-decoration: none; text-align: right; }
+.other-link:hover { text-decoration: underline; }
 
 /* ====== Skills ====== */
-.skills { background: var(--deep-black); color: var(--off-white); }
-.skills-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.skills { background: var(--charcoal); color: var(--off-white); }
+.skills-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
 .skill-card { padding: 36px 30px; border: 1px solid rgba(255,255,255,0.08); transition: border-color 0.3s; }
 .skill-card:hover { border-color: var(--muted-brick); }
 .skill-icon { font-size: 24px; margin-bottom: 14px; }
@@ -170,78 +302,1051 @@ footer p { font-size: 11px; color: var(--mid-gray); letter-spacing: 3px; }
 .lightbox-close { position: absolute; top: 24px; right: 32px; color: #fff; font-size: 28px; cursor: pointer; }
 
 @media (max-width: 1000px) {
-  .hero-grid { grid-template-columns: 1fr; text-align: center; }
-  .hero-photo-wrap { order: -1; margin: 0 auto 30px; }
-  .hero-photo { width: 220px; height: 280px; }
-  .hero-info { justify-content: center; }
+  .hero-buttons { flex-direction: column; align-items: flex-start; }
   .about-grid, .skills-grid { grid-template-columns: 1fr; gap: 36px; }
   .project-card { grid-template-columns: 1fr; }
   .project-card:hover { transform: none; }
   .project-side, .project-main { padding: 32px; }
   .project-gallery.cols-3, .project-gallery.cols-4 { grid-template-columns: 1fr 1fr; }
   .project-gallery.cols-2 { grid-template-columns: 1fr; }
+  .project-video { grid-template-columns: 1fr; gap: 24px; padding: 24px; }
+  .project-video video { width: min(100%, 300px); margin: 0 auto; }
   section { padding: 80px 24px; }
   nav { padding: 14px 20px; }
   .nav-links { gap: 16px; }
+  .evidence-grid { grid-template-columns: 1fr; }
+  .other-item { grid-template-columns: 1fr; gap: 8px; }
+  .other-link { text-align: left; }
 }
 @media (max-width: 600px) {
-  .about-stats { grid-template-columns: 1fr; }
   .project-gallery.cols-3, .project-gallery.cols-4 { grid-template-columns: 1fr; }
-  .toc-bar { grid-template-columns: repeat(2, 1fr); }
-  .toc-item { border-right: 1px solid var(--light-gray); border-bottom: 1px solid var(--light-gray); }
-  .toc-item:nth-child(2n) { border-right: none; }
-  .toc-item:nth-last-child(-n+2) { border-bottom: none; }
 }
 
-/* 作品文件列表 */
-.file-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 22px; }
-.file-item {
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px 14px; border: 1px solid var(--light-gray);
-  text-decoration: none; color: var(--deep-black);
-  font-size: 13px; transition: all 0.2s;
-}
-.file-item:hover { border-color: var(--muted-brick); background: var(--warm-sand); }
-.file-icon { font-size: 16px; flex-shrink: 0; }
-.file-info { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
-.file-name { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.file-meta { font-size: 11px; color: var(--mid-gray); }
+/* =========================================================
+   Unified editorial visual system
+   奶油白纸面 · 深墨色文字 · 陶砖红强调 · 鼠尾草绿辅助
+   ========================================================= */
+:root {
+  --paper: #F4EFE6;
+  --paper-deep: #EBE3D6;
+  --surface: #FCFAF5;
+  --ink: #222520;
+  --ink-soft: #3E453F;
+  --muted-ink: #716C63;
+  --brick: #A2513D;
+  --brick-dark: #824331;
+  --brick-pale: #E9D8D0;
+  --moss: #5D6B5E;
+  --line: rgba(34, 37, 32, 0.13);
+  --line-strong: rgba(34, 37, 32, 0.22);
+  --shadow-soft: 0 16px 45px rgba(48, 43, 35, 0.08);
+  --shadow-card: 0 22px 60px rgba(48, 43, 35, 0.10);
+  --serif: Georgia, "Songti SC", "STSong", "Noto Serif SC", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
 
-/* 作品标签 */
+  /* 兼容原变量 */
+  --charcoal: #3E453F;
+  --deep-black: #222520;
+  --muted-brick: #A2513D;
+  --warm-sand: #EBE3D6;
+  --off-white: #FCFAF5;
+  --mid-gray: #716C63;
+  --light-gray: #DCD4C7;
+}
+
+html { background: var(--paper); }
+body {
+  font-family: var(--sans);
+  background:
+    radial-gradient(circle at 8% 2%, rgba(162, 81, 61, 0.06), transparent 24rem),
+    var(--paper);
+  color: var(--ink);
+  line-height: 1.75;
+}
+img { max-width: 100%; }
+[id] { scroll-margin-top: 82px; }
+::selection { background: var(--brick); color: #fff; }
+
+/* 导航 */
+nav {
+  padding: 15px 38px;
+  background: rgba(244, 239, 230, 0.88);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 8px 30px rgba(48, 43, 35, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.nav-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 16px;
+  letter-spacing: 0.14em;
+}
+.nav-logo::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brick);
+  box-shadow: 0 0 0 4px rgba(162, 81, 61, 0.12);
+}
+.nav-links { gap: 23px; }
+.nav-links a {
+  color: var(--ink-soft);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  opacity: 1;
+  transition: color 0.2s ease;
+}
+.nav-links a:hover { color: var(--brick); }
+
+/* 首屏：以人物为主，但仍使用纸面编辑风格 */
+.hero {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(162, 81, 61, 0.13), transparent 27rem),
+    radial-gradient(circle at 8% 90%, rgba(93, 107, 94, 0.12), transparent 30rem),
+    var(--paper);
+  color: var(--ink);
+  padding: 130px 48px 90px;
+  border-bottom: 1px solid var(--line);
+}
+.hero::before {
+  background-image:
+    linear-gradient(rgba(34, 37, 32, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 37, 32, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 23%, #000 74%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 23%, #000 74%, transparent 100%);
+}
+.hero-flex {
+  max-width: 1120px;
+  gap: clamp(46px, 7vw, 92px);
+}
+.hero-photo-wrap { z-index: 1; }
+.hero-photo {
+  width: 310px;
+  height: 400px;
+  border: 0;
+  border-radius: 18px;
+  object-fit: cover;
+  filter: saturate(88%) contrast(103%);
+  box-shadow: var(--shadow-card);
+}
+.hero-photo-wrap::after {
+  inset: 18px -18px -18px 18px;
+  border: 1px solid rgba(162, 81, 61, 0.42);
+  border-radius: 18px;
+}
+.hero-content { max-width: 660px; }
+.hero-label {
+  margin-bottom: 20px;
+  color: var(--brick);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.23em;
+}
+.hero h1 {
+  margin-bottom: 17px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(58px, 7.3vw, 96px);
+  letter-spacing: 0.05em;
+  line-height: 1.03;
+}
+.hero-subtitle {
+  max-width: 580px;
+  margin-bottom: 28px;
+  color: var(--ink-soft);
+  font-size: clamp(15px, 1.6vw, 18px);
+  letter-spacing: 0.05em;
+  line-height: 1.75;
+}
+.hero-lead {
+  max-width: 620px;
+  margin-bottom: 34px;
+  padding: 4px 0 4px 23px;
+  border-left: 3px solid var(--brick);
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 2;
+  opacity: 1;
+}
+.hero-buttons { gap: 12px; }
+.hero-btn {
+  min-height: 46px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+.hero-btn-primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.hero-btn-primary:hover {
+  background: var(--brick);
+  border-color: var(--brick);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.hero-btn-outline {
+  background: rgba(252, 250, 245, 0.5);
+  border-color: var(--line-strong);
+  color: var(--ink);
+  opacity: 1;
+}
+.hero-btn-outline:hover {
+  border-color: var(--brick);
+  color: var(--brick);
+  transform: translateY(-2px);
+}
+
+/* 通用标题与留白 */
+section { padding: 112px 48px; }
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 15px;
+  color: var(--brick);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+.section-label::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+}
+.section-title {
+  margin-bottom: 15px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(34px, 4.2vw, 52px);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  line-height: 1.25;
+}
+.section-subtitle {
+  max-width: 700px;
+  margin-bottom: 48px;
+  color: var(--muted-ink);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* 核心项目：深墨色形成清晰的视觉主舞台 */
+.core-project {
+  padding: 120px 48px;
+  color: #F8F5EE;
+  background:
+    radial-gradient(circle at 86% 7%, rgba(162, 81, 61, 0.23), transparent 27rem),
+    radial-gradient(circle at 5% 88%, rgba(93, 107, 94, 0.28), transparent 30rem),
+    var(--ink);
+  border-top: 5px solid var(--brick);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.core-project-inner { max-width: 1080px; }
+.core-project .section-label { color: #D98F76; }
+.core-project h2 {
+  margin-bottom: 14px;
+  color: #FCFAF5;
+  font-family: var(--serif);
+  font-size: clamp(40px, 5.5vw, 64px);
+  letter-spacing: 0.025em;
+  line-height: 1.16;
+}
+.core-subtitle {
+  margin-bottom: 48px;
+  color: rgba(252, 250, 245, 0.64);
+  font-size: 16px;
+  font-style: normal;
+  line-height: 1.8;
+}
+.core-observation {
+  margin-bottom: 38px;
+  padding: 36px 38px;
+  background: rgba(252, 250, 245, 0.055);
+  border: 1px solid rgba(252, 250, 245, 0.09);
+  border-left: 3px solid #C8755D;
+  border-radius: 16px;
+}
+.core-observation p {
+  color: rgba(252, 250, 245, 0.88);
+  font-size: 15px;
+  line-height: 2;
+}
+.core-observation .tag {
+  color: #DE977E;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+.core-timeline h3,
+.core-evidence h3,
+.core-design h3 {
+  margin-bottom: 18px;
+  color: #FCFAF5;
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 400;
+}
+.timeline-item {
+  padding: 15px 0;
+  border-bottom-color: rgba(252, 250, 245, 0.09);
+}
+.timeline-time {
+  color: #DB8A70;
+  font-size: 13px;
+}
+.timeline-text { color: rgba(252, 250, 245, 0.84); }
+.evidence-grid { gap: 14px; }
+.evidence-item {
+  padding: 27px;
+  background: rgba(252, 250, 245, 0.05);
+  border: 1px solid rgba(252, 250, 245, 0.085);
+  border-radius: 14px;
+}
+.evidence-item h4 { color: #E19A81; }
+.evidence-item p { color: rgba(252, 250, 245, 0.78); line-height: 1.9; }
+.core-design p { color: rgba(252, 250, 245, 0.83); }
+.core-design .assumption { color: #E19A81; }
+.core-role {
+  padding: 29px 27px;
+  background: rgba(162, 81, 61, 0.16);
+  border: 1px solid rgba(213, 137, 115, 0.22);
+  border-left: 3px solid #C8755D;
+  border-radius: 14px;
+}
+.core-role h4 { color: #E19A81; }
+.core-role p { color: rgba(252, 250, 245, 0.84); }
+.core-project .works-label { border-bottom-color: rgba(252, 250, 245, 0.13); }
+.core-project .file-item {
+  border-color: rgba(252, 250, 245, 0.13) !important;
+  border-radius: 12px;
+}
+
+/* 作品卡：统一为浅色纸面 + 深墨色标题栏 */
+.secondary-projects { background: var(--paper); }
+.secondary-projects > .reveal {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.secondary-wrapper { max-width: 1180px; }
+.project-card {
+  margin-bottom: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  grid-template-columns: minmax(245px, 0.72fr) minmax(0, 1.78fr);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(162, 81, 61, 0.25);
+  box-shadow: var(--shadow-card);
+}
+.project-side {
+  position: relative;
+  padding: 50px 38px;
+  background:
+    linear-gradient(155deg, rgba(93, 107, 94, 0.42), transparent 52%),
+    var(--ink);
+}
+.project-side::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: 38px;
+  width: 38px;
+  height: 3px;
+  background: var(--brick);
+}
+.project-num {
+  margin-bottom: 18px;
+  color: #D99078;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+.project-side h3 {
+  color: #FCFAF5;
+  font-family: var(--serif);
+  font-size: clamp(25px, 2.4vw, 32px);
+  line-height: 1.35;
+}
+.project-side .year {
+  margin-top: 7px;
+  color: rgba(252, 250, 245, 0.56);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.project-main { padding: 48px 52px; }
+.project-tag {
+  padding: 5px 10px;
+  border: 1px solid rgba(162, 81, 61, 0.22);
+  border-radius: 999px;
+  background: rgba(162, 81, 61, 0.055);
+  color: var(--brick);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+.project-main h4 {
+  margin: 14px 0 24px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+/* 观察、问题、思考 */
+.oqth {
+  margin-bottom: 27px;
+  padding: 4px 22px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+.oqth-item {
+  display: grid;
+  grid-template-columns: 66px minmax(0, 1fr);
+  gap: 15px;
+  padding: 17px 0;
+  border-bottom-color: var(--line);
+}
+.oqth-label {
+  margin: 2px 0 0;
+  color: var(--brick);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.oqth-text {
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.9;
+}
+.project-body { margin-bottom: 28px; }
+.project-body p {
+  margin-bottom: 14px;
+  color: var(--muted-ink);
+  font-size: 14.5px;
+  line-height: 1.95;
+}
+
+/* 图片网格 */
+.project-gallery {
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.project-gallery img {
+  height: 230px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--paper-deep);
+  box-shadow: 0 8px 22px rgba(48, 43, 35, 0.08);
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+.project-gallery img:hover {
+  filter: brightness(1.025);
+  transform: scale(1.012);
+}
+.project-gallery.cols-2 img { height: 260px; }
+.project-gallery.cols-3 img { height: 285px; }
+.project-gallery.cols-4 img { height: 220px; }
+.project-gallery figure {
+  overflow: hidden;
+  padding: 7px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.project-gallery figure img { box-shadow: none; }
+.project-gallery figcaption {
+  color: var(--muted-ink) !important;
+  font-size: 12px !important;
+  line-height: 1.65 !important;
+  padding: 10px 5px 5px !important;
+}
+.project-gallery.single > figcaption {
+  padding: 10px 0 0 !important;
+}
+.core-project .project-gallery img {
+  border: 1px solid rgba(252, 250, 245, 0.1);
+}
+.core-project .project-gallery > figcaption { color: rgba(252, 250, 245, 0.58) !important; }
+
+/* 竖屏视频卡 */
+.project-video {
+  margin-bottom: 30px;
+  padding: 30px 34px;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 34px;
+  background:
+    linear-gradient(135deg, rgba(162, 81, 61, 0.055), transparent 56%),
+    var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.project-video-kicker { color: var(--brick); }
+.project-video-copy h4 {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.project-video-copy p { color: var(--ink-soft); }
+.project-video-meta { color: var(--muted-ink) !important; }
+.project-video video {
+  border: 5px solid rgba(252, 250, 245, 0.9);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(34, 37, 32, 0.2);
+}
+
+/* 文件下载卡 */
 .works-label {
-  font-size: 11px; letter-spacing: 3px; color: var(--muted-brick);
-  text-transform: uppercase; margin-bottom: 14px;
-  padding-bottom: 6px; border-bottom: 1px solid var(--light-gray);
+  margin-bottom: 12px;
+  border-bottom-color: var(--line);
+  color: var(--brick);
+  font-weight: 600;
+  letter-spacing: 0.13em;
+}
+.file-list { gap: 10px; }
+.file-item {
+  min-height: 58px;
+  padding: 10px 14px;
+  border-color: var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.file-item:hover {
+  background: var(--surface);
+  border-color: rgba(162, 81, 61, 0.42);
+  transform: translateY(-2px);
+}
+.file-icon {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--brick-pale);
+  font-size: 14px;
+}
+.file-name { color: var(--ink); }
+.file-meta { color: var(--muted-ink); }
+.btn {
+  min-height: 42px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.btn-brick:hover,
+.btn-dark:hover { transform: translateY(-2px); }
+
+/* 关于我 */
+.about {
+  background:
+    radial-gradient(circle at 90% 5%, rgba(93, 107, 94, 0.13), transparent 24rem),
+    var(--paper-deep);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.about > .reveal { max-width: 960px; margin: 0 auto; }
+.about-grid { max-width: 960px; }
+.about-text {
+  padding: 46px 50px;
+  background: rgba(252, 250, 245, 0.8);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+}
+.about-text p {
+  margin-bottom: 18px;
+  color: var(--ink-soft);
+  font-size: 15.5px;
+  line-height: 1.95;
+}
+.about-text p:last-child { margin-bottom: 0; }
+.about-text .lead {
+  margin-bottom: 24px;
+  padding-left: 24px;
+  border-left: 3px solid var(--brick);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.85;
 }
 
-/* 目录 */
-.toc-bar {
-  display: grid; grid-template-columns: repeat(7, 1fr);
-  gap: 0; margin-bottom: 48px;
-  background: var(--off-white);
-  border-top: 1px solid var(--deep-black);
-  border-bottom: 1px solid var(--deep-black);
+/* 其他练习 */
+.other-exercises { background: var(--surface); }
+.other-exercises > .reveal { max-width: 1100px; margin: 0 auto; }
+.other-list {
+  max-width: 1100px;
+  display: grid;
+  gap: 12px;
 }
-.toc-item {
-  display: flex; align-items: center; gap: 8px;
-  padding: 16px 14px;
-  text-decoration: none; color: var(--deep-black);
-  border-right: 1px solid var(--light-gray);
-  font-size: 12px; transition: background 0.2s;
+.other-item {
+  padding: 24px 28px;
+  grid-template-columns: minmax(145px, 0.75fr) minmax(0, 2fr) auto;
+  gap: 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+.other-item:hover {
+  background: #F7F1E8;
+  border-color: rgba(162, 81, 61, 0.28);
+  transform: translateY(-2px);
+}
+.other-name {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 20px;
+}
+.other-desc { color: var(--muted-ink); font-size: 13.5px; line-height: 1.8; }
+.other-link { color: var(--brick); font-weight: 600; }
+
+/* 联系与页脚 */
+.contact {
+  background: var(--paper);
+  padding-bottom: 120px;
+}
+.contact-card {
+  position: relative;
+  max-width: 760px;
+  padding: 66px 48px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(162, 81, 61, 0.32), transparent 18rem),
+    linear-gradient(145deg, var(--ink-soft), var(--ink));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+}
+.contact-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 78px;
+  height: 4px;
+  border-radius: 0 0 4px 4px;
+  background: var(--brick);
+  transform: translateX(-50%);
+}
+.contact-card h3 {
+  color: #FCFAF5;
+  font-family: var(--serif);
+  font-size: 34px;
+}
+.contact-card p { color: rgba(252, 250, 245, 0.68); }
+.contact-id { color: #E19A81; }
+footer {
+  background: var(--ink);
+  border-top-color: rgba(255, 255, 255, 0.07);
+}
+footer p { color: rgba(252, 250, 245, 0.52); }
+
+/* 交互与可访问性 */
+.reveal {
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { transform: translateY(0); }
+.lightbox { background: rgba(21, 23, 20, 0.96); }
+.lightbox img { border-radius: 10px; }
+.lightbox-close {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 1080px) {
+  nav {
+    gap: 24px;
+    padding: 14px 22px;
+    overflow-x: auto;
+  }
+  .nav-logo { flex-shrink: 0; }
+  .nav-links {
+    gap: 18px;
+    flex-shrink: 0;
+  }
+  .nav-links a { white-space: nowrap; }
+  .hero { padding: 118px 34px 80px; }
+  .hero-flex {
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 780px;
+    gap: 54px;
+  }
+  .hero-photo { width: 240px; height: 310px; }
+  .hero-content { max-width: 720px; }
+  section { padding: 92px 32px; }
+  .core-project { padding: 100px 32px; }
+  .project-card { grid-template-columns: 1fr; }
+  .project-card:hover { transform: translateY(-3px); }
+  .project-side { padding: 42px 36px 38px; }
+  .project-side::before { top: 24px; left: 36px; }
+  .project-main { padding: 42px 36px; }
+  .project-video { grid-template-columns: 1fr; }
+  .project-video video { width: min(100%, 300px); margin: 0 auto; }
+  .other-item { grid-template-columns: 1fr; gap: 10px; }
+  .other-link { text-align: left; }
+}
+
+@media (max-width: 760px) {
+  [id] { scroll-margin-top: 64px; }
+  nav { padding: 12px 18px; }
+  .nav-logo { font-size: 14px; }
+  .nav-links { gap: 15px; }
+  .nav-links a { font-size: 11px; }
+  .hero {
+    min-height: auto;
+    padding: 105px 22px 68px;
+  }
+  .hero-flex { gap: 46px; }
+  .hero-photo { width: 205px; height: 265px; }
+  .hero-photo-wrap::after { inset: 12px -12px -12px 12px; }
+  .hero h1 { font-size: clamp(50px, 17vw, 72px); }
+  .hero-lead { font-size: 15px; line-height: 1.9; }
+  .hero-buttons { flex-direction: row; align-items: center; }
+  section { padding: 74px 22px; }
+  .core-project { padding: 82px 22px; }
+  .core-observation { padding: 28px 24px; }
+  .evidence-grid { grid-template-columns: 1fr; }
+  .project-side { padding: 38px 26px 32px; }
+  .project-side::before { left: 26px; }
+  .project-main { padding: 32px 24px 38px; }
+  .oqth { padding: 3px 17px; }
+  .oqth-item {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding: 15px 0;
+  }
+  .project-gallery.cols-2,
+  .project-gallery.cols-3 { grid-template-columns: 1fr; }
+  .project-gallery.cols-4 { grid-template-columns: 1fr 1fr; }
+  .project-gallery.cols-2 img,
+  .project-gallery.cols-3 img { height: 280px; }
+  .project-gallery.cols-4 img { height: 180px; }
+  .project-video { padding: 24px 20px; }
+  .file-list { grid-template-columns: 1fr; }
+  .about-text { padding: 32px 25px; }
+  .about-text .lead { padding-left: 18px; font-size: 18px; }
+  .other-item { padding: 22px; }
+  .contact { padding-bottom: 88px; }
+  .contact-card { padding: 52px 25px; border-radius: 18px; }
+  .contact-card h3 { font-size: 30px; }
+}
+
+@media (max-width: 480px) {
+  .hero-buttons { align-items: stretch; }
+  .hero-btn { width: 100%; justify-content: center; }
+  .project-main h4 { font-size: 23px; }
+  .project-gallery.cols-4 { gap: 8px; }
+  .project-gallery.cols-4 img { height: 160px; }
+  .project-video video { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* =========================================================
+   Layout refinement · mobile overflow / earlier work preview
+   ========================================================= */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* 手机目录按钮，桌面端隐藏 */
+.nav-toggle { display: none; }
+
+/* 现有证件照通过暖色融合减少“简历感”，后续可直接替换为自然半身照 */
+.hero-photo-wrap {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgba(252, 250, 245, 0.68);
+  box-shadow: var(--shadow-card);
+}
+.hero-photo {
+  width: 280px;
+  height: 360px;
+  border-radius: 16px;
+  filter: saturate(82%) sepia(7%) contrast(96%);
+  mix-blend-mode: multiply;
+  box-shadow: none;
+}
+.hero-photo-wrap::after {
+  inset: auto -16px -16px auto;
+  width: 92px;
+  height: 92px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(162, 81, 61, 0.16);
+  z-index: -1;
+}
+
+/* 核心项目代表图前置 */
+.core-feature {
+  margin: 0 0 34px;
+  padding: 9px;
+  background: rgba(252, 250, 245, 0.055);
+  border: 1px solid rgba(252, 250, 245, 0.1);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.core-feature img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  object-fit: cover;
+  object-position: center 58%;
+  border-radius: 11px;
+  cursor: zoom-in;
+}
+.core-feature figcaption {
+  padding: 12px 5px 4px;
+  color: rgba(252, 250, 245, 0.66);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.core-feature figcaption strong {
+  margin-right: 8px;
+  color: #E19A81;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+/* 核心项目：先展示三项结论，完整数据折叠保留 */
+.core-keyfindings { margin-bottom: 24px; }
+.core-keyfindings h3 {
+  margin-bottom: 18px;
+  color: #FCFAF5;
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 400;
+}
+.core-keyfindings .evidence-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.core-details {
+  margin-bottom: 34px;
+  border: 1px solid rgba(252, 250, 245, 0.11);
+  border-radius: 15px;
+  background: rgba(252, 250, 245, 0.035);
+}
+.core-details summary {
+  position: relative;
+  padding: 18px 52px 18px 22px;
+  color: #FCFAF5;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
+  list-style: none;
 }
-.toc-item:last-child { border-right: none; }
-.toc-item:hover { background: var(--warm-sand); }
-.toc-num {
-  font-family: Georgia, serif; font-size: 18px; color: var(--muted-brick);
-  min-width: 32px;
+.core-details summary::-webkit-details-marker { display: none; }
+.core-details summary::after {
+  content: '+';
+  position: absolute;
+  top: 50%;
+  right: 22px;
+  color: #E19A81;
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 400;
+  transform: translateY(-52%);
 }
-.toc-name { flex: 1; font-size: 11px; letter-spacing: 0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.toc-tag {
-  font-size: 9px; padding: 2px 6px; letter-spacing: 1px;
-  background: var(--muted-brick); color: var(--off-white);
+.core-details[open] summary::after { content: '−'; }
+.core-details-body {
+  padding: 4px 22px 26px;
+  border-top: 1px solid rgba(252, 250, 245, 0.09);
 }
-.toc-tag.live { background: var(--deep-black); color: var(--muted-brick); border: 1px solid var(--muted-brick); }
+.core-details-body .core-timeline { padding-top: 24px; }
+.core-details-body .evidence-grid { margin-bottom: 0; }
+
+/* 下载卡：单色格式标签，移动端绝不继承三列 */
+.file-list.core-files,
+.file-list.three-files { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.file-icon {
+  width: auto;
+  min-width: 42px;
+  height: 26px;
+  padding: 0 7px;
+  border: 1px solid rgba(162, 81, 61, 0.22);
+  border-radius: 6px;
+  background: rgba(162, 81, 61, 0.08);
+  color: var(--brick);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.core-project .file-item {
+  background: rgba(252, 250, 245, 0.055);
+  border-color: rgba(252, 250, 245, 0.13) !important;
+  color: #FCFAF5;
+}
+.core-project .file-item:hover {
+  background: rgba(252, 250, 245, 0.09);
+  border-color: rgba(225, 154, 129, 0.45) !important;
+}
+.core-project .file-name { color: #FCFAF5; }
+.core-project .file-meta { color: rgba(252, 250, 245, 0.56); }
+.core-project .file-icon {
+  border-color: rgba(225, 154, 129, 0.28);
+  background: rgba(225, 154, 129, 0.1);
+  color: #E19A81;
+}
+.contact-label {
+  display: inline-block;
+  min-width: 42px;
+  margin-right: 8px;
+  color: #E19A81;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+/* 桌面端让深色项目标题成为短而悬浮的卡片，不再贯穿整张长卡 */
+@media (min-width: 1081px) {
+  .project-card {
+    align-items: start;
+    overflow: visible;
+  }
+  .project-card:hover { transform: none; }
+  .project-side {
+    position: sticky;
+    top: 84px;
+    align-self: start;
+    min-height: 270px;
+    margin: 22px 0 22px 22px;
+    padding: 42px 31px 38px;
+    border-radius: 15px;
+    box-shadow: 0 16px 36px rgba(34, 37, 32, 0.17);
+  }
+  .project-side::before { left: 31px; }
+}
+
+@media (max-width: 1080px) {
+  .core-keyfindings .evidence-grid { grid-template-columns: 1fr; }
+  .project-side {
+    position: relative;
+    top: auto;
+    align-self: stretch;
+    min-height: auto;
+    margin: 0;
+    border-radius: 20px 20px 0 0;
+    box-shadow: none;
+  }
+  .hero-photo { width: 230px; height: 295px; }
+}
+
+@media (max-width: 760px) {
+  nav {
+    position: fixed;
+    gap: 0;
+    padding: 12px 18px;
+    overflow: visible;
+  }
+  .nav-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 35px 8px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: rgba(252, 250, 245, 0.72);
+    color: var(--ink);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+  }
+  .nav-toggle i {
+    position: absolute;
+    right: 12px;
+    width: 12px;
+    height: 1px;
+    display: block;
+    background: currentColor;
+    transition: transform 0.2s ease, top 0.2s ease;
+  }
+  .nav-toggle i:first-of-type { top: 14px; }
+  .nav-toggle i:last-child { top: 19px; width: 8px; }
+  .nav-toggle[aria-expanded="true"] i:first-of-type {
+    top: 17px;
+    transform: rotate(45deg);
+  }
+  .nav-toggle[aria-expanded="true"] i:last-child {
+    top: 17px;
+    width: 12px;
+    transform: rotate(-45deg);
+  }
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    padding: 8px 18px 16px;
+    flex-direction: column;
+    gap: 0;
+    background: rgba(244, 239, 230, 0.98);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 16px 35px rgba(48, 43, 35, 0.12);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links li { width: 100%; }
+  .nav-links a {
+    display: block;
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .nav-links li:last-child a { border-bottom: 0; }
+  .hero-photo-wrap { padding: 9px; border-radius: 20px; }
+  .hero-photo { width: 195px; height: 250px; border-radius: 13px; }
+  .hero-photo-wrap::after {
+    inset: auto -11px -11px auto;
+    width: 68px;
+    height: 68px;
+  }
+  .core-feature { margin-bottom: 26px; padding: 6px; }
+  .core-feature img { aspect-ratio: 4 / 3; }
+  .core-keyfindings .evidence-grid { grid-template-columns: 1fr; }
+  .core-details summary { padding: 16px 48px 16px 18px; }
+  .core-details summary::after { right: 18px; }
+  .core-details-body { padding: 2px 17px 22px; }
+  .file-list.core-files,
+  .file-list.three-files { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
@@ -249,100 +1354,409 @@ footer p { font-size: 11px; color: var(--mid-gray); letter-spacing: 3px; }
 <!-- Nav -->
 <nav>
   <a href="#home" class="nav-logo">YANG · QIQI</a>
-  <ul class="nav-links">
-    <li><a href="#about">ABOUT</a></li>
-    <li><a href="#projects">WORKS</a></li>
-    <li><a href="#skills">SKILLS</a></li>
-    <li><a href="#contact">CONTACT</a></li>
+  <button class="nav-toggle" type="button" aria-label="打开页面目录" aria-expanded="false" aria-controls="nav-menu">
+    <span>目录</span>
+    <i></i><i></i>
+  </button>
+  <ul class="nav-links" id="nav-menu">
+    <li><a href="#core">核心项目</a></li>
+    <li><a href="#zhangzhou">建筑影像</a></li>
+    <li><a href="#wuling">我的家乡</a></li>
+    <li><a href="#script">跨媒介</a></li>
+    <li><a href="#zoneout">数字实践</a></li>
+    <li><a href="#about">关于</a></li>
+    <li><a href="#contact">联系</a></li>
   </ul>
 </nav>
 
-<!-- Hero -->
+<!-- ====== Hero ====== -->
 <section id="home" class="hero">
-  <div class="hero-grid">
+  <div class="hero-flex">
+    <div class="hero-photo-wrap">
+      <img class="hero-photo" src="assets/images/profile.jpg" alt="杨琪琪证件照">
+    </div>
     <div class="hero-content">
-      <div class="hero-label">PORTFOLIO · 2026</div>
-      <h1>杨 琪 琪<span>城乡规划专业作品集 · 2026</span></h1>
-      <div class="hero-info">
-        <span><strong>厦门大学嘉庚学院</strong>建筑学院 · 大一</span>
-        <span><strong>📱 13505969077</strong>手机</span>
-        <span><strong>✉️ 2637342671@qq.com</strong>邮箱</span>
+      <div class="hero-label">PORTFOLIO 2026 · URBAN & RURAL PLANNING</div>
+      <h1>杨琪琪</h1>
+      <div class="hero-subtitle">厦门大学嘉庚学院 · 建筑学院 · 城乡规划专业</div>
+      <div class="hero-lead">
+        我是杨琪琪。我的项目从校园里"看不见的邻居"出发，也连接着历史课上的家乡梧林、跨媒介剧本和泉州街区网站。我关心图纸之外的人、动物与日常，希望把观察变成能被使用、被讨论的设计。
+      </div>
+      <div class="hero-buttons">
+        <a href="#core" class="hero-btn hero-btn-primary">从核心项目开始</a>
+        <a href="#contact" class="hero-btn hero-btn-outline">联系我</a>
       </div>
     </div>
-    <div class="hero-photo-wrap">
-      <img class="hero-photo" src="assets/images/profile.jpg" alt="杨琪琪" onerror="this.style.background='#36454F'; this.style.display='flex'; this.style.alignItems='center'; this.style.justifyContent='center';">
+  </div>
+</section>
+
+<!-- ====== Core Project: 看不见的邻居 ====== -->
+<section id="core" class="core-project">
+  <div class="core-project-inner">
+    <div class="reveal">
+      <div class="section-label">核心项目</div>
+      <h2>看不见的邻居</h2>
+      <div class="core-subtitle">谁在和我们共享校园，却不在我们的动线图里？</div>
+    </div>
+
+    <!-- 代表图前置：先看到作品，再读过程 -->
+    <figure class="core-feature reveal">
+      <img src="assets/images/birds-3.jpg" alt="校园绿地里搭建的瓦楞纸鸟类停留台概念原型" onclick="openLightbox(this.src)">
+      <figcaption><strong>设计回应</strong> 瓦楞纸鸟类停留台概念原型，内部设想饮水与洗浴空间，外部希望成为提醒人关注鸟类的生态触媒。</figcaption>
+    </figure>
+
+    <!-- 观察/问题/思考 三句 -->
+    <div class="core-observation reveal">
+      <p><span class="tag">观察</span><br>
+      初步记录显示，鸟类出现情况会随时间和地点变化。现有样本还不足以证明固定高峰或简单错峰。</p>
+      <p><span class="tag">问题</span><br>
+      如果调研只统计人的需求，谁会从规划对象中消失？</p>
+      <p><span class="tag">思考</span><br>
+      我们用一个小尺度的停留台，测试“为看不见的使用者留位置”能否成为可执行的规划思维。</p>
+    </div>
+
+    <!-- 先读关键线索，完整材料折叠保留 -->
+    <div class="core-keyfindings reveal">
+      <h3>三条关键线索</h3>
+      <div class="evidence-grid">
+        <div class="evidence-item">
+          <h4>时间与地点</h4>
+          <p>部分清晨和下午的点位记录到较多鸟类，10.19 中午的凌云3周围几乎没有记录。样本尚不均衡，只能作为初步线索。</p>
+        </div>
+        <div class="evidence-item">
+          <h4>空间与植被</h4>
+          <p>植被较密、邻近水域的边缘地带记录较多；初步观察还提示，冠层较密、分叉较多的树木更容易被鸟类停留。</p>
+        </div>
+        <div class="evidence-item">
+          <h4>人与鸟的摩擦</h4>
+          <p>问卷中出现“教学楼嫌鸟叫”和“宿舍区关注鸟粪”两种反馈，提示冲突与发生时间、位置及人的感受有关。</p>
+        </div>
+      </div>
+    </div>
+
+    <details class="core-details reveal">
+      <summary>展开四日观察记录与完整判断依据</summary>
+      <div class="core-details-body">
+    <!-- 我们怎么记录 -->
+    <div class="core-timeline">
+      <h3>我们怎么记录</h3>
+      <div class="timeline-item">
+        <div class="timeline-time">10.19 12:10</div>
+        <div class="timeline-text">凌云3周围——几乎没鸟</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">10.20 8:14</div>
+        <div class="timeline-text">北区宿舍/食堂附近的树上——有比较多的鸟</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">10.20 13:32</div>
+        <div class="timeline-text">栖霞路及其旁边湖旁的草坪——鸟多</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">10.21 7:22</div>
+        <div class="timeline-text">宿舍外——鸟种类及数量多</div>
+      </div>
+    </div>
+
+    <!-- 发现了什么 -->
+    <div class="core-evidence">
+      <h3>发现了什么</h3>
+      <div class="evidence-grid">
+        <div class="evidence-item">
+          <h4>时间线索</h4>
+          <p>在本次有限的观察中，不同时间与点位的记录并不相同：部分清晨和13:32的点位记录到较多鸟类，10.19中午的凌云3周围则几乎没有记录。由于观察日期、天气与点位尚不均衡，这只能作为"时间与地点可能影响鸟类出现"的初步线索，不能据此判断固定高峰，也不能从短时未见推断鸟类正在休息。</p>
+        </div>
+        <div class="evidence-item">
+          <h4>空间线索</h4>
+          <p>人类活动集中于建筑与广场区，鸟类则倾向于植被茂密、水域相邻的边缘地带。在本次观察中，栖霞路及湖旁草坪记录到较多鸟类，而凌云3周围记录较少。</p>
+        </div>
+        <div class="evidence-item">
+          <h4>树木比较</h4>
+          <p>我们初步比较了栖霞路周边若干树木（包括高大乔木、黄葛树、丝葵、大榕树等）。现有记录提示，冠层较密、枝干分叉较多的树木更容易被观察到鸟巢或鸟类停留；样本数量和观察频次有限，后续需要通过重复计数检验这一判断。</p>
+        </div>
+        <div class="evidence-item">
+          <h4>问卷反馈</h4>
+          <p>部分填写者提到感受到鸟类干扰。部分回答提到教学楼区域的鸟叫问题，宿舍区域的鸟粪问题。由于样本量与统计口径有限，以上仅作为初步反馈，不代表统一态度。</p>
+        </div>
+      </div>
+    </div>
+      </div>
+    </details>
+
+    <!-- 设计回应 -->
+    <div class="core-design reveal">
+      <h3>设计回应</h3>
+      <p>我们以瓦楞纸搭建停留台概念原型，内部设想饮水与洗浴空间，外部希望它成为提醒人关注鸟类的生态触媒。</p>
+      <p class="assumption">【前提：在不破坏鸟类本来生活环境的情况下。停留台的实际使用效果尚未经过长期验证，目前仍是设计假设。】</p>
+    </div>
+
+    <!-- 我做了什么 -->
+    <div class="core-role reveal">
+      <h4>我做了什么</h4>
+      <p>4人小组（王欣凌、杨琪琪、柏晓、方滢），指导老师：王梓晨。我参与 10.19—10.21 的实地记录、鸟类行为分析与停留台概念设计。</p>
+    </div>
+
+    <!-- 图片 -->
+    <div class="project-gallery cols-3 reveal" style="margin-top:40px">
+      <img src="assets/images/birds-1.jpg" alt="小组在现场查看停留台原型" class="medium" onclick="openLightbox(this.src)">
+      <img src="assets/images/birds-2.jpg" alt="看不见的邻居调研小组合影" class="medium" onclick="openLightbox(this.src)">
+      <img src="assets/images/birds-4.jpg" alt="校园空间微更新实验展现场" class="medium" onclick="openLightbox(this.src)">
+    </div>
+
+    <!-- 文件 -->
+    <div class="works-label reveal">完整作品文件（点击下载）</div>
+    <div class="file-list core-files reveal">
+      <a class="file-item" href="assets/pdfs/birds-a2.pdf" target="_blank"><span class="file-icon">PDF</span><div class="file-info"><span class="file-name">A2 展板 PDF</span><span class="file-meta">PDF · 610KB</span></div></a>
+      <a class="file-item" href="assets/pptx/birds-full.pptx" target="_blank"><span class="file-icon">PPTX</span><div class="file-info"><span class="file-name">调研汇报 PPT</span><span class="file-meta">PPTX · 86MB</span></div></a>
+      <a class="file-item" href="assets/videos/birds-report.mp4" target="_blank"><span class="file-icon">MP4</span><div class="file-info"><span class="file-name">调研报告视频</span><span class="file-meta">MP4 · 约 75MB</span></div></a>
     </div>
   </div>
 </section>
 
-<!-- About -->
-<section id="about" class="about">
+<!-- ====== Secondary Projects ====== -->
+<section id="projects" class="secondary-projects">
   <div class="reveal">
-    <div class="section-label">01 · ABOUT</div>
-    <h2 class="section-title">关于我</h2>
-  </div>
-  <div class="about-grid">
-    <div class="about-text reveal">
-      <p>作为一名对城市与自然充满好奇心的城乡规划专业新生，我关注人与环境的互动关系，擅长将 AI 技术与规划思维结合进行创新设计。</p>
-      <p>泉州梧林的红砖厝里我读过华侨的家国史，校园鸟类调研让我看见"看不见的邻居"，ZONE OUT 让 1882 家泉州小店被地图点亮——我相信所有设计，最终都要落地到一个真实的地方。</p>
-      <p>我对地方文化、青年表达与创意设计抱有强烈兴趣，期待带着我的专业，走进白奇，走进一个真实的现场，做一些有趣的事情。</p>
-    </div>
-    <div class="about-stats reveal">
-      <div class="stat-item"><div class="stat-num">5+</div><div class="stat-label">竞赛 & 项目作品</div></div>
-      <div class="stat-item"><div class="stat-num">4 人</div><div class="stat-label">校园调研小组</div></div>
-      <div class="stat-item"><div class="stat-num">84万+</div><div class="stat-label">方案基于真实数据条</div></div>
-      <div class="stat-item"><div class="stat-num">90 min</div><div class="stat-label">沉浸式剧本杀体验</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- Projects -->
-<section id="projects" class="projects">
-  <div class="reveal">
-    <div class="section-label">02 · SELECTED WORKS</div>
-    <h2 class="section-title">精选作品</h2>
-    <p class="section-subtitle">从自然生态到智慧未来，从历史精神到日常观察——以下是我大学第一学期的主要创作与实践，点击图片可放大查看。</p>
+    <div class="section-label">建筑影像与地方实践</div>
+    <h2 class="section-title">从建筑出发，继续走向现场</h2>
+    <p class="section-subtitle">先看建筑与人的关系，再回到家乡的历史与日常，最后进入叙事与数字实践。</p>
   </div>
 
-  <div class="projects-wrapper">
-<!-- TOC -->
-<div class="toc-bar reveal">
-  <a href="#p00" class="toc-item"><span class="toc-num">00</span><span class="toc-name">ZONE OUT · 泉州</span><span class="toc-tag live">LIVE</span></a>
-  <a href="#p01" class="toc-item"><span class="toc-num">01</span><span class="toc-name">看不见的邻居</span></a>
-  <a href="#p02" class="toc-item"><span class="toc-num">02</span><span class="toc-name">嘉庚·知境</span><span class="toc-tag live">LIVE</span></a>
-  <a href="#p03" class="toc-item"><span class="toc-num">03</span><span class="toc-name">最后一笔款</span></a>
-  <a href="#p04" class="toc-item"><span class="toc-num">04</span><span class="toc-name">梧林传统村落</span></a>
-  <a href="#p05" class="toc-item"><span class="toc-num">05</span><span class="toc-name">Vlog 创作</span></a>
-  <a href="#p06" class="toc-item"><span class="toc-num">06</span><span class="toc-name">随机采访</span></a>
-</div>
+  <div class="secondary-wrapper">
 
-
-    <!-- Project 00: ZONE OUT 泉州 -->
-    <article class="project-card reveal"<article class="project-card reveal" id="p00">
+    <!-- ====== 漳州古城建筑影像实验 ====== -->
+    <article class="project-card reveal" id="zhangzhou">
       <div class="project-side">
-        <div class="project-num">PROJECT 00 · LIVE</div>
+        <div class="project-num">01 · 建筑影像</div>
+        <h3>漳州古城建筑影像实验</h3>
+        <div class="year">2026.12 · 建筑影像实验课程外出实践</div>
+      </div>
+      <div class="project-main">
+        <div class="project-tag">建筑摄影 · 移动影像 · 外出实践</div>
+        <h4>当建筑成为画框，谁还留在画框里？</h4>
+
+        <div class="oqth">
+          <div class="oqth-item">
+            <div class="oqth-label">观察</div>
+            <div class="oqth-text">我用低饱和色调、框景和仰视构图拍摄漳州古城的红砖骑楼、闽南古厝、雨巷与剪瓷雕。整理五张主题照片时我发现，记忆馆正门和古刹画面里的人都以背影出现，其余照片主要呈现建筑本身，没有交代这些空间此刻被谁使用。</div>
+          </div>
+          <div class="oqth-item">
+            <div class="oqth-label">问题</div>
+            <div class="oqth-text">当建筑成为遗产、景点与日常生活共用的场所，镜头能不能不只记录它的外形，也保留人与空间的关系？</div>
+          </div>
+          <div class="oqth-item">
+            <div class="oqth-label">思考</div>
+            <div class="oqth-text">这次课程让我开始从"怎样把建筑拍得好看"转向"谁让建筑仍然活着"：构图让我辨认建筑的线条和年代，人物与使用痕迹则帮助我理解，古城的价值不只在被保存的建筑，也在仍然发生在其中的生活。</div>
+          </div>
+        </div>
+
+        <div class="project-body">
+          <p>本次建筑影像实验包括五张主题摄影与一段约 85 秒的竖屏短片。静帧以三角梅、拱廊、雨巷和屋脊装饰为线索，实验框景、对称、纵深与冷暖对比；短片则从砖墙、拱窗、灯笼、飞檐和街巷局部切入，用缓慢移动的镜头将这些建筑细节连接成连续的观看节奏。</p>
+          <p>最初我关注的是一组建筑形式如何被组织成画面；完成之后，我开始追问：当镜头主要穿行于建筑表面，谁被留在了画外，谁又在这些建筑里继续生活？</p>
+        </div>
+
+        <div class="project-gallery single">
+          <img src="assets/images/zhangzhou-presentation.jpg" alt="课堂上汇报漳州古城建筑影像实验，投影幕布上展示雨巷·寂静作品" onclick="openLightbox(this.src)" style="height:280px">
+          <figcaption style="font-size:12px;color:var(--mid-gray);padding:6px 0">课程汇报现场：在建筑影像实验课上展示"雨巷·寂静"作品</figcaption>
+        </div>
+
+        <div class="project-gallery cols-3">
+          <figure style="margin:0">
+            <img src="assets/images/zhangzhou-1.jpg" alt="紫红色三角梅遮挡部分白色建筑立面，墙面上有"漳州古城记忆馆"金色馆标。" onclick="openLightbox(this.src)">
+            <figcaption style="font-size:12px;color:var(--mid-gray);padding:6px 0">01 记忆馆花墙：三角梅作为前景，将视线引向馆标。</figcaption>
+          </figure>
+          <figure style="margin:0">
+            <img src="assets/images/zhangzhou-2.jpg" alt="仰视漳州古城一幢红砖建筑，白色骑楼栏杆、拱廊和红灯笼与上方山墙并置。" onclick="openLightbox(this.src)">
+            <figcaption style="font-size:12px;color:var(--mid-gray);padding:6px 0">02 红砖拱廊与白色山墙：红砖、白栏杆与灯笼并置，呈现闽南街屋立面的层次。</figcaption>
+          </figure>
+          <figure style="margin:0">
+            <img src="assets/images/zhangzhou-3.jpg" alt="雨后漳州古城空巷，湿润石板反射低饱和天空，传统街屋沿巷道两侧延伸。" onclick="openLightbox(this.src)">
+            <figcaption style="font-size:12px;color:var(--mid-gray);padding:6px 0">03 雨后街巷：石板反射天空与立面，巷道以冷灰色向远处延伸。</figcaption>
+          </figure>
+          <figure style="margin:0">
+            <img src="assets/images/zhangzhou-4.jpg" alt="漳州古城记忆馆白色对称正门，石阶通向入口，一位人物正走向馆内。" onclick="openLightbox(this.src)">
+            <figcaption style="font-size:12px;color:var(--mid-gray);padding:6px 0">04 记忆馆正门：中心对称的入口立面前，一位参观者正走向室内。</figcaption>
+          </figure>
+          <figure style="margin:0">
+            <img src="assets/images/zhangzhou-5.jpg" alt="仰视闽南古刹屋脊上的双龙戏珠剪瓷雕，前景一位戴帽人物背对镜头。" onclick="openLightbox(this.src)">
+            <figcaption style="font-size:12px;color:var(--mid-gray);padding:6px 0">05 双龙戏珠与古刹：仰视屋脊剪瓷雕，前景人物与屋脊装饰形成尺度对照。</figcaption>
+          </figure>
+        </div>
+
+        <div class="project-video">
+          <div class="project-video-copy">
+            <div class="project-video-kicker">MOVING IMAGE · ZHANGZHOU</div>
+            <h4>影像记忆｜镜头里的漳州古城</h4>
+            <p>镜头从砖墙、拱窗、灯笼、屋檐与街巷局部切入，用缓慢移动的画面，将建筑细节连接成一段连续的观看节奏。</p>
+            <p class="project-video-meta">约 85 秒 · 3:4 竖屏 · 720p 网页版</p>
+          </div>
+          <video controls playsinline preload="metadata" poster="assets/images/zhangzhou-poster.jpg" aria-label="漳州古城建筑影像实验短片">
+            <source src="assets/videos/zhangzhou.mp4" type="video/mp4">
+            您的浏览器不支持视频播放
+          </video>
+        </div>
+
+        <div class="works-label">完整作品文件（点击下载）</div>
+        <div class="file-list three-files">
+          <a class="file-item" href="assets/pptx/zhangzhou.pptx" target="_blank"><span class="file-icon">PPTX</span><div class="file-info"><span class="file-name">建筑影像实验 PPT</span><span class="file-meta">PPTX · 62MB</span></div></a>
+          <a class="file-item" href="assets/videos/zhangzhou.mp4" target="_blank"><span class="file-icon">MP4</span><div class="file-info"><span class="file-name">影像短片（网页版）</span><span class="file-meta">MP4 · 约 15MB · 720p</span></div></a>
+          <a class="file-item" href="assets/downloads/zhangzhou-photos-and-ppt.zip" target="_blank"><span class="file-icon">ZIP</span><div class="file-info"><span class="file-name">照片与 PPT 合集</span><span class="file-meta">ZIP · 7 张照片＋PPT</span></div></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- ====== 梧林：如实写成历史课演讲 ====== -->
+    <article class="project-card reveal" id="wuling">
+      <div class="project-side">
+        <div class="project-num">02 · 家乡与研究缘起</div>
+        <h3>我的家乡梧林：一次历史课文化演讲</h3>
+        <div class="year">2026.09 · 历史课程演讲</div>
+      </div>
+      <div class="project-main">
+        <div class="project-tag">历史课程 · 家乡文化 · 公众表达</div>
+        <h4>从侨乡历史与建筑记忆，到一个尚未完成的问题</h4>
+
+        <div class="oqth">
+          <div class="oqth-item">
+            <div class="oqth-label">观察</div>
+            <div class="oqth-text">在《我的家乡梧林》的历史课演讲中，我从华侨家族的迁移、建屋与捐资出发，向同学介绍红砖厝、洋楼与侨批背后的家乡记忆。回看讲稿时我意识到，自己能够介绍"梧林为什么成为今天的梧林"，却还没有回答今天谁仍在这些建筑里生活。</div>
+          </div>
+          <div class="oqth-item">
+            <div class="oqth-label">问题</div>
+            <div class="oqth-text">当家乡以建筑风格和华侨史被介绍时，作为住宅、宗族空间与日常生活场所的另一面，是否也能被看见？</div>
+          </div>
+          <div class="oqth-item">
+            <div class="oqth-label">思考</div>
+            <div class="oqth-text">下一步，我想把熟悉家乡变成一次重新观察：沿一条真实路线记录两三处空间，听不同使用者讲述变化，用具体证据判断古厝被保护之后，生活能否继续发生。这不是已经完成的田野调研，而是本次演讲之后希望继续推进的研究方向。</div>
+          </div>
+        </div>
+
+        <div class="project-body">
+          <p>这次演讲从华侨家族如何迁徙、建屋和捐资讲起，梳理梧林如何逐渐形成今天的村落面貌，并介绍红砖厝、洋楼等侨乡建筑中的文化记忆。它首先是一次关于家乡历史的课堂表达，而不是独立田野调研。</p>
+          <p style="font-size:12px;color:var(--mid-gray);font-style:italic">历史信息来自公开资料与梧林保护宣传资料，不代表本人独立调查所得。接下来，我希望把关注点从"建筑有什么特色"转向"今天谁仍在这里生活"，完成一次以居住者、经营者和公共空间使用者为中心的小型观察。</p>
+        </div>
+
+        <div class="project-gallery cols-4">
+          <img src="assets/images/wuling-1.jpeg" alt="梧林传统村落建筑照片 1" onclick="openLightbox(this.src)">
+          <img src="assets/images/wuling-2.jpeg" alt="梧林传统村落建筑照片 2" onclick="openLightbox(this.src)">
+          <img src="assets/images/wuling-3.jpeg" alt="梧林传统村落建筑照片 3" onclick="openLightbox(this.src)">
+          <img src="assets/images/wuling-4.jpeg" alt="梧林传统村落建筑照片 4" onclick="openLightbox(this.src)">
+          <img src="assets/images/wuling-5.jpeg" alt="梧林传统村落建筑照片 5" onclick="openLightbox(this.src)">
+          <img src="assets/images/wuling-6.jpeg" alt="梧林传统村落建筑照片 6" onclick="openLightbox(this.src)">
+          <img src="assets/images/wuling-7.jpeg" alt="梧林传统村落建筑照片 7" onclick="openLightbox(this.src)">
+          <img src="assets/images/wuling-8.jpeg" alt="梧林传统村落建筑照片 8" onclick="openLightbox(this.src)">
+        </div>
+
+        <div class="works-label">完整作品文件（点击下载）</div>
+        <div class="file-list">
+          <a class="file-item" href="assets/pdfs/wuling.pptx" target="_blank"><span class="file-icon">PPTX</span><div class="file-info"><span class="file-name">历史课演讲 PPT</span><span class="file-meta">PPTX · 10MB</span></div></a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ====== Essay: 千字观察（暂时隐藏，完成真实现场观察后恢复） ======
+<section id="essay" class="essay" style="display:none">
+  <div class="essay-inner reveal">
+    <div class="essay-label">观察文字</div>
+    <h2 class="essay-title">屋还在，谁在住？</h2>
+    <div class="essay-subtitle">——梧林传统村落的一日观察</div>
+    <div class="essay-meta">
+      <span>阅读时长 ≈ 5 分钟</span>
+      <span>约 1000 字</span>
+      <span>类型：现场观察笔记</span>
+    </div>
+    <div class="essay-lead">
+      我们习惯从屋顶和砖墙认识一座侨厝，却很少问：今天谁从哪扇门进出，谁仍把它叫作"家"。
+    </div>
+    <div class="essay-body">
+      <p>【待补：真实现场观察素材】</p>
+    </div>
+  </div>
+</section>-->
+
+<!-- ====== Secondary Projects 续 ====== -->
+<section class="secondary-projects" style="padding-top:0">
+  <div class="secondary-wrapper">
+
+    <!-- ====== 最后一笔款 ====== -->
+    <article class="project-card reveal" id="script">
+      <div class="project-side">
+        <div class="project-num">03 · 跨媒介叙事</div>
+        <h3>最后一笔款</h3>
+        <div class="year">2026.10 · "嘉庚光影·AI 绘志"创作大赛</div>
+      </div>
+      <div class="project-main">
+        <div class="project-tag">叙事设计 · 沉浸剧情</div>
+        <h4>把历史从知识点转成需要付出的抉择</h4>
+
+        <div class="oqth">
+          <div class="oqth-item">
+            <div class="oqth-label">观察</div>
+            <div class="oqth-text">历史中的"兴学"常被写成结果，而我在账册、未完成的图纸和停办危机这些具体物件里，看见选择发生时充满阻力和代价。</div>
+          </div>
+          <div class="oqth-item">
+            <div class="oqth-label">问题</div>
+            <div class="oqth-text">如果玩家事先不知道何为正确答案，还会不会在有限资源与不同立场中作出担当？</div>
+          </div>
+          <div class="oqth-item">
+            <div class="oqth-label">思考</div>
+            <div class="oqth-text">我把史料与合理的戏剧虚构分开，让六名玩家通过决定体验"诚毅"不是口号，而是每一次有成本的取舍。</div>
+          </div>
+        </div>
+
+        <div class="project-body">
+          <p>一本1932年的旧账册，一张未完成的校舍图纸，一盏未熄的灯——六名身份、立场各异的玩家，穿越回华侨兴学最艰难的时刻。核心人数6名玩家+1名主持人，游戏时长约90分钟。以陈嘉庚先生生平关键节点（1913集美兴学→1918"诚毅"校训→1921创办厦门大学→1931"企业可以收盘，学校绝不能停办"）搭建剧情骨架。</p>
+          <p>账目真相：不是盗窃！账面差额500元来自三类记录错误叠加——300元未到账认捐款提前计入、200元同一笔款项重复扣减、400元拟建工程误列为已发生支出。</p>
+        </div>
+
+        <div class="project-gallery cols-3">
+          <img src="assets/images/scripts-cover1.jpg" alt="剧本封面1" class="medium" onclick="openLightbox(this.src)">
+          <img src="assets/images/scripts-cover2.jpg" alt="剧本封面2" class="medium" onclick="openLightbox(this.src)">
+          <img src="assets/images/scripts-cover3.jpg" alt="剧本封面3" class="medium" onclick="openLightbox(this.src)">
+        </div>
+
+        <div class="works-label">完整作品文件（点击下载）</div>
+        <div class="file-list">
+          <a class="file-item" href="assets/pdfs/script-full.docx" target="_blank"><span class="file-icon">DOCX</span><div class="file-info"><span class="file-name">《最后一笔款》完整剧本</span><span class="file-meta">DOCX · 14MB</span></div></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- ====== ZONE OUT ====== -->
+    <article class="project-card reveal" id="zoneout">
+      <div class="project-side">
+        <div class="project-num">04 · 数字实践</div>
         <h3>ZONE OUT · 泉州</h3>
         <div class="year">2026 · 已上线</div>
       </div>
       <div class="project-main">
         <div class="project-tag">数据聚合 · 地图产品 · 独立开发</div>
-        <h4>泉州咖啡馆/酒吧/清吧/书店地图名录</h4>
-        <p>"坐着别动，世界可以等一等。" —— 一个聚合泉州本地 1882 家休闲场所的探索工具。按区县、类别筛选，地图模式一览全量，列表模式深入街巷。基于真实地址数据的可视化呈现，让每一次出门都有处可去。</p>
-        <ul class="project-points">
-          <li>覆盖鲤城、丰泽、晋江、石狮等 12 个区县共 1882 家场所</li>
-          <li>四大类别：☕ 咖啡馆 647 · 🍸 酒吧 679 · 🍷 清吧 244 · 📚 书店 312</li>
-          <li>地图标注 + 列表浏览双模式，支持多维度筛选</li>
-          <li>独立设计与开发，GitHub Pages 部署上线</li>
-        </ul>
-        <div class="project-data">
-          <div><span>1882</span><small>收录商家</small></div>
-          <div><span>12</span><small>覆盖区县</small></div>
-          <div><span>4</span><small>场所类别</small></div>
-          <div><span>上线中</span><small>aielyun.github.io</small></div>
+        <h4>从观察生活到做成可使用的工具</h4>
+
+        <div class="oqth">
+          <div class="oqth-item">
+            <div class="oqth-label">观察</div>
+            <div class="oqth-text">泉州值得探索的小店分散在社交平台、收藏夹和口耳相传里，我希望先完整看见它们的分布，再讨论人们如何回到街区。</div>
+          </div>
+          <div class="oqth-item">
+            <div class="oqth-label">问题</div>
+            <div class="oqth-text">数据地图能否降低"去哪里"的决策成本，同时保留街巷探索的偶然性？</div>
+          </div>
+          <div class="oqth-item">
+            <div class="oqth-label">思考</div>
+            <div class="oqth-text">我独立完成数据整理、界面与网站上线，把1882家场所从零散信息变成可筛选、可定位的公共工具；目前它证明了信息可达，是否真正改变出行仍需要后续数据验证。</div>
+          </div>
         </div>
+
+        <div class="project-body">
+          <p>覆盖鲤城、丰泽、晋江、石狮等12个区县共1882家场所。四大类别：咖啡馆647、酒吧679、清吧244、书店312。地图标注+列表浏览双模式，支持多维度筛选。独立设计与开发，GitHub Pages部署上线。</p>
+        </div>
+
         <div class="works-label">完整作品</div>
         <div class="file-list">
-          <a class="file-item" href="https://aielyun.github.io/" target="_blank"><span class="file-icon">🌐</span><div class="file-info"><span class="file-name">ZONE OUT 线上网站</span><span class="file-meta">aielyun.github.io · 立即访问</span></div></a>
+          <a class="file-item" href="https://aielyun.github.io/" target="_blank"><span class="file-icon">WEB</span><div class="file-info"><span class="file-name">ZONE OUT 线上网站</span><span class="file-meta">aielyun.github.io · 立即访问</span></div></a>
         </div>
         <div class="project-actions">
           <a class="btn btn-brick" href="https://aielyun.github.io/" target="_blank">访问 ZONE OUT →</a>
@@ -350,254 +1764,64 @@ footer p { font-size: 11px; color: var(--mid-gray); letter-spacing: 3px; }
       </div>
     </article>
 
-    <!-- Project 1: 看不见的邻居 -->
-    <article class="project-card reveal"<article class="project-card reveal" id="p01">
-      <div class="project-side">
-        <div class="project-num">PROJECT 01</div>
-        <h3>看不见的邻居</h3>
-        <div class="year">2026.11 · 校园空间微更新实验展</div>
-      </div>
-      <div class="project-main">
-        <div class="project-tag">生态调研 · 场地设计</div>
-        <h4>校园鸟类分布与栖息地现状调研</h4>
-        <p>为什么我们看不见鸟？我们发现在人与鸟之间，存在"时间-空间双重错位"：它们活跃于晨昏，我们奔走于日间；它们栖息在植被与水域边缘，我们聚集在建筑与广场。基于此，我们设计了一个瓦楞纸鸟类停留台——让规划变得更有温度。</p>
-        <ul class="project-points">
-          <li>小组调研（4 人组），指导老师：王梓晨</li>
-          <li>发现时间错峰 + 空间隔离两大核心规律</li>
-          <li>设计瓦楞纸生态触媒，让"看不见的邻居"被看见</li>
-        </ul>
-        <div class="project-gallery cols-2">
-          <img src="assets/images/birds-1.jpg" alt="展板1" class="medium" onclick="openLightbox(this.src)">
-          <img src="assets/images/birds-2.jpg" alt="展板2" class="medium" onclick="openLightbox(this.src)">
-          <img src="assets/images/birds-3.jpg" alt="展板3" class="medium" onclick="openLightbox(this.src)">
-          <img src="assets/images/birds-4.jpg" alt="展板4" class="medium" onclick="openLightbox(this.src)">
-        </div>
-        <div class="project-video">
-          <video controls preload="metadata">
-            <source src="assets/videos/birds-report.mp4" type="video/mp4">
-            <source src="assets/videos/birds-report-sm.mp4" type="video/mp4">
-            您的浏览器不支持视频播放
-          </video>
-        </div>
-        <div class="works-label">完整作品文件（点击下载）</div>
-        <div class="file-list">
-          <a class="file-item" href="assets/pdfs/birds-a2.pdf" target="_blank"><span class="file-icon">📄</span><div class="file-info"><span class="file-name">A2 展板 PDF</span><span class="file-meta">PDF · 610KB</span></div></a>
-          <a class="file-item" href="assets/pptx/birds-full.pptx" target="_blank"><span class="file-icon">📊</span><div class="file-info"><span class="file-name">完整版调研汇报 PPT</span><span class="file-meta">PPTX · 86MB</span></div></a>
-          <a class="file-item" href="assets/videos/birds-report.mp4" target="_blank"><span class="file-icon">🎬</span><div class="file-info"><span class="file-name">调研报告视频（原片）</span><span class="file-meta">MP4 · 836MB</span></div></a>
-        </div>
-      </div>
-    </article>
-
-    <!-- Project 2: 嘉庚·知境 -->
-    <article class="project-card reveal"<article class="project-card reveal" id="p02">
-      <div class="project-side">
-        <div class="project-num">PROJECT 02 · LIVE</div>
-        <h3>嘉庚·知境</h3>
-        <div class="year">2026.12 · 第二届 AI 应用创新大赛</div>
-      </div>
-      <div class="project-main">
-        <div class="project-tag">智慧空间 · AI 创新</div>
-        <h4>2030 智慧图书馆创新方案</h4>
-        <p>让图书馆成为每位读者的 AI 学习伙伴与校园社区枢纽。方案基于嘉庚学院 8 类真实数据，设计了"嘉小图"智慧图书馆小程序，由 AI 虚拟馆员 + 多智能体协同 + 知识图谱构成体系化解决方案。</p>
-        <ul class="project-points">
-          <li>设计原则：数据驱动 · 以人为本 · 渐进可行 · 开放可推广</li>
-          <li>四大维度：学习空间 · 读者服务 · 前沿技术 · 文化社群</li>
-          <li>覆盖师生从入学到毕业的全生命周期服务</li>
-        </ul>
-        <div class="project-data">
-          <div><span>84万+</span><small>真实数据条</small></div>
-          <div><span>379万</span><small>累计入馆人次</small></div>
-          <div><span>45.3万</span><small>馆藏册数</small></div>
-          <div><span>8类</span><small>数据类型</small></div>
-        </div>
-        <div class="works-label">完整作品文件（点击下载）</div>
-        <div class="file-list">
-          <a class="file-item" href="https://aielyun.github.io/jiageng--library2030/" target="_blank"><span class="file-icon">🌐</span><div class="file-info"><span class="file-name">嘉庚·知境 线上原型</span><span class="file-meta">aielyun.github.io · 高保真交互 v3.0</span></div></a>
-          <a class="file-item" href="assets/pdfs/zhijing-plan.pdf" target="_blank"><span class="file-icon">📄</span><div class="file-info"><span class="file-name">完整方案 PDF</span><span class="file-meta">PDF · 1.4MB</span></div></a>
-          <a class="file-item" href="assets/pptx/zhijing.pptx" target="_blank"><span class="file-icon">📊</span><div class="file-info"><span class="file-name">知境 方案 PPT</span><span class="file-meta">PPTX · 2.9MB</span></div></a>
-        </div>
-        <div class="project-actions">
-          <a class="btn btn-brick" href="https://aielyun.github.io/jiageng--library2030/" target="_blank">体验嘉庚·知境 →</a>
-        </div>
-      </div>
-    </article>
-
-    <!-- Project 3: 最后一笔款 -->
-    <article class="project-card reveal"<article class="project-card reveal" id="p03">
-      <div class="project-side">
-        <div class="project-num">PROJECT 03</div>
-        <h3>最后一笔款</h3>
-        <div class="year">2026.10 · "嘉庚光影·AI 绘志"创作大赛</div>
-      </div>
-      <div class="project-main">
-        <div class="project-tag">叙事设计 · 沉浸剧情</div>
-        <h4>沉浸式剧本杀 · 陈嘉庚兴学精神</h4>
-        <p>一本 1932 年的旧账册，一张未完成的校舍图纸，一盏未熄的灯——六名身份、立场各异的玩家，穿越回华侨兴学最艰难的时刻。作品不把历史精神停留在泛化的背景说明，而是让玩家在家国抉择中亲手掂量"诚毅"二字的分量。</p>
-        <ul class="project-points">
-          <li>核心人数：6 名玩家 + 1 名主持人，游戏时长约 90 分钟</li>
-          <li>以陈嘉庚先生生平关键节点搭建剧情骨架（1913—1932）</li>
-          <li>精神内核：爱国兴学 · 诚信笃行</li>
-        </ul>
-        <div class="project-gallery cols-3">
-          <img src="assets/images/scripts-cover1.jpg" alt="剧本封面1" class="medium" onclick="openLightbox(this.src)">
-          <img src="assets/images/scripts-cover2.jpg" alt="剧本封面2" class="medium" onclick="openLightbox(this.src)">
-          <img src="assets/images/scripts-cover3.jpg" alt="剧本封面3" class="medium" onclick="openLightbox(this.src)">
-        </div>
-        <div class="project-data">
-          <div><span>1913</span><small>集美小学创办</small></div>
-          <div><span>1918</span><small>"诚毅"校训</small></div>
-          <div><span>1921</span><small>创办厦门大学</small></div>
-          <div><span>1931</span><small>"学校绝不能停办"</small></div>
-        </div>
-        <div class="works-label">完整作品文件（点击下载）</div>
-        <div class="file-list">
-          <a class="file-item" href="assets/pdfs/script-full.docx" target="_blank"><span class="file-icon">📝</span><div class="file-info"><span class="file-name">《最后一笔款》完整剧本</span><span class="file-meta">DOCX · 14MB</span></div></a>
-        </div>
-      </div>
-    </article>
-
-    <!-- Project 4: 梧林传统村落 -->
-    <article class="project-card reveal"<article class="project-card reveal" id="p04">
-      <div class="project-side">
-        <div class="project-num">PROJECT 04</div>
-        <h3>梧林传统村落</h3>
-        <div class="year">2026.09 · 课程调研</div>
-      </div>
-      <div class="project-main">
-        <div class="project-tag">历史调研 · 建筑研究</div>
-        <h4>红砖厝里的华侨史</h4>
-        <p>泉州晋江梧林——"十户九侨"的下南洋缩影。从明初蔡氏赶鸭定居，到旅菲华侨斥巨资盖洋楼，再到抗战期间把装修款捐作军费，这个六百年古村，用一百三十二幢红砖厝，写尽了一代华侨的家国赤子心。</p>
-        <ul class="project-points">
-          <li>梳理村落 600 余年历史脉络与 132 幢古建筑类型</li>
-          <li>研究中西合璧建筑特色：闽南格局 + 南洋样式</li>
-          <li>侨批纸短，家国情长——纸质书信里跨越重洋的牵挂</li>
-        </ul>
-        <div class="project-gallery cols-4">
-          <img src="assets/images/wuling-1.jpeg" alt="梧林1" onclick="openLightbox(this.src)">
-          <img src="assets/images/wuling-2.jpeg" alt="梧林2" onclick="openLightbox(this.src)">
-          <img src="assets/images/wuling-3.jpeg" alt="梧林3" onclick="openLightbox(this.src)">
-          <img src="assets/images/wuling-4.jpeg" alt="梧林4" onclick="openLightbox(this.src)">
-          <img src="assets/images/wuling-5.jpeg" alt="梧林5" onclick="openLightbox(this.src)">
-          <img src="assets/images/wuling-6.jpeg" alt="梧林6" onclick="openLightbox(this.src)">
-          <img src="assets/images/wuling-7.jpeg" alt="梧林7" onclick="openLightbox(this.src)">
-          <img src="assets/images/wuling-8.jpeg" alt="梧林8" onclick="openLightbox(this.src)">
-        </div>
-        <div class="works-label">完整作品文件（点击下载）</div>
-        <div class="file-list">
-          <a class="file-item" href="assets/pdfs/wuling.pptx" target="_blank"><span class="file-icon">📊</span><div class="file-info"><span class="file-name">调研汇报 PPT</span><span class="file-meta">PPTX · 10MB</span></div></a>
-        </div>
-      </div>
-    </article>
-
-    <!-- Project 5: Vlog -->
-    <article class="project-card reveal"<article class="project-card reveal" id="p05">
-      <div class="project-side">
-        <div class="project-num">PROJECT 05</div>
-        <h3>Vlog 创作</h3>
-        <div class="year">2026.11 · 学习生活分享活动</div>
-      </div>
-      <div class="project-main">
-        <div class="project-tag">影像记录 · 日常观察</div>
-        <h4>从一张白纸开始</h4>
-        <p>城市日落的跨海大桥，清晨校园的鸟叫，深夜宿舍的灯光——这些平凡瞬间，构成了规划专业学生的日常思考。用镜头记录下这一切，从一张白纸开始，看能画出怎样的大学。</p>
-        <ul class="project-points">
-          <li>"我的专业 vlog 日记"学习生活分享活动作品</li>
-          <li>封面：跨海大桥城市日落 · Learning by dong</li>
-          <li>独立拍摄与剪辑</li>
-        </ul>
-        <div class="project-gallery single">
-          <img src="assets/images/vlog-cover.jpg" alt="Vlog封面" class="medium" onclick="openLightbox(this.src)">
-        </div>
-        <div class="project-video">
-          <video controls preload="metadata" poster="assets/images/vlog-cover.jpg">
-            <source src="assets/videos/vlog.mp4" type="video/mp4">
-            您的浏览器不支持视频播放
-          </video>
-        </div>
-      </div>
-    </article>
-
-    <!-- Project 6: 随机采访 -->
-    <article class="project-card reveal"<article class="project-card reveal" id="p06">
-      <div class="project-side">
-        <div class="project-num">PROJECT 06</div>
-        <h3>随机采访</h3>
-        <div class="year">2026 秋季 · 心理健康课程小组作业</div>
-      </div>
-      <div class="project-main">
-        <div class="project-tag">街头采访 · 视频制作</div>
-        <h4>心理主题随机采访视频</h4>
-        <p>小组合作完成的街头随机采访，围绕心理健康相关话题，记录不同受访者的真实声音。从选题、采访、拍摄到后期剪辑，一次完整的影像制作实践。</p>
-        <ul class="project-points">
-          <li>课程小组作业</li>
-          <li>街头采访形式，多受访者</li>
-          <li>视频拍摄与后期剪辑</li>
-        </ul>
-        <div class="project-video">
-          <video controls preload="metadata">
-            <source src="assets/videos/interview.mp4" type="video/mp4">
-            您的浏览器不支持视频播放
-          </video>
-        </div>
-      </div>
-    </article>
-
   </div>
 </section>
 
-<!-- Skills -->
-<section id="skills" class="skills">
+<!-- ====== About：放在主作品之后，补充方法和个人背景 ====== -->
+<section id="about" class="about">
   <div class="reveal">
-    <div class="section-label" style="color:#9B594A">03 · CAPABILITIES</div>
-    <h2 class="section-title" style="color:#FAFAF7">专业技能</h2>
-    <p class="section-subtitle" style="color:#7A7A7A">跨越规划、AI 与数字化——以下是我目前积累的核心能力。</p>
+    <div class="section-label">关于</div>
+    <h2 class="section-title">关于我</h2>
+    <p class="section-subtitle">先看见使用者，再决定用什么方式表达</p>
   </div>
-  <div class="skills-grid">
-    <div class="skill-card reveal">
-      <div class="skill-icon">◆</div>
-      <h4>规划设计</h4>
-      <ul>
-        <li>城市调研与数据分析</li>
-        <li>空间认知与场地分析</li>
-        <li>生态触媒设计</li>
-        <li>校园微更新策略</li>
-      </ul>
-    </div>
-    <div class="skill-card reveal">
-      <div class="skill-icon">◇</div>
-      <h4>AI 与数字化</h4>
-      <ul>
-        <li>大模型应用与 Prompt 工程</li>
-        <li>数据可视化与洞察</li>
-        <li>智慧空间与数字孪生</li>
-        <li>RAG 与知识图谱概念</li>
-      </ul>
-    </div>
-    <div class="skill-card reveal">
-      <div class="skill-icon">◆</div>
-      <h4>软件与表达</h4>
-      <ul>
-        <li>Adobe Suite（PS / AI / PR）</li>
-        <li>Office 系列（PPT / Word / Excel）</li>
-        <li>视频拍摄与剪辑</li>
-        <li>建筑手绘与表达</li>
-      </ul>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p class="lead">我做项目时习惯从一个具体场景出发，寻找其中被忽略的使用者，再选择适合的表达方式：如果问题需要证据，我会继续做观察与调研；如果它发生在建筑与人之间，我会用影像记录；如果历史需要被感受，我把它转成需要选择的叙事；如果信息难以抵达，我把它做成可使用的工具。</p>
+      <p>我从校园鸟类、家乡梧林和漳州古城出发，持续关注"谁在使用空间、谁被空间忽略、使用方式正在怎样变化"。现阶段的我不急于用作品数量证明自己，更希望围绕这个问题完成更扎实的现场研究，逐步形成自己的观察方式、思考方式和表达方式。</p>
+      <p>我对地方文化、青年表达与创意设计抱有强烈兴趣，也期待在真实的地方项目中继续学习。</p>
     </div>
   </div>
 </section>
 
-<!-- Contact -->
+<!-- ====== Other Exercises (页尾其他练习) ====== -->
+<section class="other-exercises" id="other">
+  <div class="reveal">
+    <div class="section-label">其他练习</div>
+    <h2 class="section-title">课内外实践</h2>
+    <p class="section-subtitle">以下项目不属于本次主作品序列，但作为学习过程中的练习一并保留。</p>
+  </div>
+
+  <div class="other-list reveal">
+    <div class="other-item">
+      <div class="other-name">嘉庚·知境</div>
+      <div class="other-desc">2030智慧图书馆创新方案，第二届AI应用创新大赛。基于嘉庚学院真实数据设计"嘉小图"智慧图书馆小程序。</div>
+      <a class="other-link" href="https://aielyun.github.io/jiageng--library2030/" target="_blank">线上原型 →</a>
+    </div>
+    <div class="other-item">
+      <div class="other-name">Vlog 创作</div>
+      <div class="other-desc">"我的专业 vlog 日记"学习生活分享活动作品。城市日落的跨海大桥，清晨校园的鸟叫，深夜宿舍的灯光。</div>
+      <a class="other-link" href="assets/videos/vlog.mp4" target="_blank">观看视频 →</a>
+    </div>
+    <div class="other-item">
+      <div class="other-name">随机采访</div>
+      <div class="other-desc">心理健康课程小组作业。街头随机采访，围绕心理健康相关话题，记录不同受访者的真实声音。</div>
+      <a class="other-link" href="assets/videos/interview.mp4" target="_blank">观看视频 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Contact ====== -->
 <section id="contact" class="contact">
   <div class="reveal">
-    <div class="section-label">04 · CONTACT</div>
+    <div class="section-label">联系</div>
     <h2 class="section-title">让我们聊聊</h2>
     <p class="section-subtitle">如果你对我的作品集感兴趣，欢迎随时联系我。</p>
   </div>
   <div class="contact-card reveal">
     <h3>杨琪琪</h3>
     <p>厦门大学嘉庚学院 · 建筑学院 · 城乡规划专业</p>
-    <p>📱 13505969077</p>
-    <p>✉️ 2637342671@qq.com</p>
+    <p><span class="contact-label">电话</span> 13505969077</p>
+    <p><span class="contact-label">邮箱</span> 2637342671@qq.com</p>
   </div>
 </section>
 
@@ -623,6 +1847,23 @@ function closeLightbox() {
   document.body.style.overflow = '';
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+const navToggle = document.querySelector('.nav-toggle');
+const navMenu = document.getElementById('nav-menu');
+function closeMobileNav() {
+  navMenu.classList.remove('open');
+  navToggle.setAttribute('aria-expanded', 'false');
+  navToggle.setAttribute('aria-label', '打开页面目录');
+}
+navToggle.addEventListener('click', () => {
+  const isOpen = navMenu.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', String(isOpen));
+  navToggle.setAttribute('aria-label', isOpen ? '关闭页面目录' : '打开页面目录');
+});
+navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMobileNav));
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 760) closeMobileNav();
+});
 
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry, i) => {
